@@ -47,9 +47,9 @@ export function PrompterView() {
 
   // Fullscreen management
   useEffect(() => {
-    document.documentElement.requestFullscreen().catch(() => {
-      // Fullscreen not available (e.g. embedded iframe) — silently ignore
-    })
+    if (document.documentElement.requestFullscreen) {
+      document.documentElement.requestFullscreen().catch(() => {})
+    }
 
     const onFullscreenChange = () => {
       if (!document.fullscreenElement) {
@@ -60,7 +60,7 @@ export function PrompterView() {
 
     return () => {
       document.removeEventListener('fullscreenchange', onFullscreenChange)
-      if (document.fullscreenElement) {
+      if (document.exitFullscreen && document.fullscreenElement) {
         document.exitFullscreen().catch(() => {})
       }
     }
