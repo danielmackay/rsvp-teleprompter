@@ -16,7 +16,7 @@ export function PrompterScreen() {
   const nextWord = idx < words.length - 1 ? words[idx + 1] : ''
   const progress = words.length > 1 ? idx / (words.length - 1) : 0
 
-  const { head, tail } = getOrp(currentWord)
+  const { head, mid, tail } = getOrp(currentWord)
 
   return (
     <div
@@ -46,7 +46,8 @@ export function PrompterScreen() {
           className="font-mono font-medium tracking-wide transition-all duration-75"
           style={{ fontSize }}
         >
-          <span style={{ color: '#ef4444' }}>{head}</span>
+          <span className="text-white">{head}</span>
+          <span style={{ color: '#ef4444' }}>{mid}</span>
           <span className="text-white">{tail}</span>
         </div>
 

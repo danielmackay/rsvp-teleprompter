@@ -15,7 +15,7 @@ export function EditorView() {
   )
 
   const [script, setScript] = useState(
-    'Welcome to your teleprompter. This tool uses a technique called Bionic Reading, where the first letters of each word are highlighted in red to guide your eyes to the optimal recognition point. Your brain then fills in the rest naturally, helping you read faster and more confidently on camera. Try adjusting the scroll speed and font size to suit your pace. Press the spacebar at any time to pause and resume. Good luck with your recording!'
+    'Welcome to your teleprompter. This tool highlights the middle letter or letters of each word in red to draw your eye to the natural recognition point. Your brain locks onto that anchor and fills in the surrounding letters instantly, helping you read faster and more confidently on camera. Try adjusting the scroll speed and font size to suit your pace. Press the spacebar at any time to pause and resume. Good luck with your recording!'
   )
 
   const handleStart = () => {

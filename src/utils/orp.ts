@@ -1,18 +1,20 @@
 /**
- * Returns the ORP (Optimal Recognition Point) pivot split for a word.
- * The "head" is highlighted in red — the fixation anchor for bionic reading.
+ * Returns the middle letter(s) of a word as the highlighted segment.
+ * Odd-length words: single middle letter.
+ * Even-length words: middle two letters.
  */
-export function getOrp(word: string): { head: string; tail: string } {
+export function getOrp(word: string): { head: string; mid: string; tail: string } {
   const len = word.length
-  let pivot: number
 
-  if (len <= 1) pivot = 1
-  else if (len <= 3) pivot = 1
-  else if (len <= 6) pivot = 2
-  else pivot = 3
+  if (len === 0) return { head: '', mid: '', tail: '' }
 
-  return {
-    head: word.slice(0, pivot),
-    tail: word.slice(pivot),
+  if (len % 2 === 1) {
+    // Odd: single middle letter
+    const m = Math.floor(len / 2)
+    return { head: word.slice(0, m), mid: word.slice(m, m + 1), tail: word.slice(m + 1) }
+  } else {
+    // Even: middle two letters
+    const m = len / 2 - 1
+    return { head: word.slice(0, m), mid: word.slice(m, m + 2), tail: word.slice(m + 2) }
   }
 }
